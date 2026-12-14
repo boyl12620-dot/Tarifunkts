@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarifunkts — Нэгдсэн Мэдээллийн Платформ</title>
+  <style>
+    :root {
+      --bg: #eef6ff;
+      --bg-grad: linear-gradient(180deg, #cfe8ff 0%, #eaf5ff 36%, #f8fbff 100%);
+      --surface: #ffffff;
+      --surface-2: #f1f7fe;
+      --text: #0f233c;
+      --muted: #526984;
+      --accent: #0ea5e9;
+      --accent-2: #2563eb;
+      --accent-soft: rgba(14, 165, 233, 0.12);
+      --border: rgba(15, 35, 60, 0.11);
+      --shadow: 0 10px 28px rgba(14, 53, 102, 0.08);
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --success: #059669;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #07111e;
+      --bg-grad: linear-gradient(180deg, #091c34 0%, #0b1628 45%, #07111e 100%);
+      --surface: #0f1e33;
+      --surface-2: #162944;
+      --text: #eef6ff;
+      --muted: #96b0ce;
+      --accent: #38bdf8;
+      --accent-2: #60a5fa;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: rgba(186, 224, 255, 0.14);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      --badge-bg: rgba(56, 189, 248, 0.16);
+      --badge-text: #7dd3fc;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    #app-viewport {
+      filter: contrast(var(--contrast, 1)) brightness(var(--brightness, 1));
+      zoom: var(--zoom, 1);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+      width: 100%;
+    }
+
+    /* Header & Skyland Banner */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--surface-2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .user-chip img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Skyland Hero */
+    .skyland-hero {
+      margin-top: 18px;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 52%, #7dd3fc 100%);
+      color: #ffffff;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px 24px 34px;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 0.96rem;
+      opacity: 0.95;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 8px 6px 14px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(2, 24, 54, 0.22);
+      max-width: 620px;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 6px 4px;
+    }
+
+    .sky-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.35;
+    }
+
+    .cloud {
+      position: absolute;
+      background: #fff;
+      border-radius: 999px;
+      animation: drift 26s linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .cloud.c1 {
+      width: 130px;
+      height: 40px;
+      top: 22px;
+      left: -150px;
+      animation-duration: 28s;
+    }
+    .cloud.c1::before { width: 56px; height: 56px; top: -24px; left: 20px; }
+    .cloud.c1::after { width: 42px; height: 42px; top: -16px; left: 62px; }
+
+    .cloud.c2 {
+      width: 170px;
+      height: 48px;
+      top: 86px;
+      left: -190px;
+      animation-duration: 36s;
+      animation-delay: -11s;
+    }
+    .cloud.c2::before { width: 68px; height: 68px; top: -28px; left: 28px; }
+    .cloud.c2::after { width: 50px; height: 50px; top: -18px; left: 84px; }
+
+    @keyframes drift {
+      from { transform: translateX(-160px); }
+      to { transform: translateX(1320px); }
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 0 8px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+    }
+
+    /* Section & Filters */
+    main {
+      flex: 1;
+      padding: 10px 0 42px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 12px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent-2);
+      text-align: right;
+    }
+
+    html[data-theme="dark"] .price-tag {
+      color: var(--accent);
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .card-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .schedule-line {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface-2);
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* YouTube Cards */
+    .yt-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .yt-play {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Contact Box */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .alert-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 0.9rem;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 12, 24, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .detail-list {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    .detail-list li {
+      margin-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .avatar-opt {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+    }
+
+    .avatar-opt.selected {
+      border-color: var(--accent);
+    }
+
+    .avatar-opt img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .range-row {
+      margin-bottom: 14px;
+    }
+
+    .range-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-viewport">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand" onclick="switchTab('all')">
+          <div class="brand-logo" id="brandLogoContainer"></div>
+          <div>
+            <div class="brand-name">Tarifunkts</div>
+            <div class="brand-sub" id="brandSubText"></div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn" id="langBtn" onclick="toggleLang()">🌐 EN</button>
+          <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+          <button class="btn" id="settingsBtn" onclick="openModal('settingsModal')">⚙️</button>
+          <div id="authArea"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="skyland-hero">
+        <div class="sky-clouds">
+          <div class="cloud c1"></div>
+          <div class="cloud c2"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge" id="heroBadge">☁️ Skyland Info Hub</div>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="search-box">
+            <span>🔍</span>
+            <input
+              type="text"
+              id="globalSearch"
+              oninput="renderContent()"
+              placeholder=""
+            />
+            <button class="btn btn-primary" onclick="renderContent()" id="searchBtnText"></button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="tabs-bar" id="tabsBar"></nav>
+    </div>
+
+    <main class="container">
+      <div id="mainContent"></div>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          <strong>Tarifunkts</strong> — <span id="footerNote"></span>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <span>📞 25656565</span>
+          <button class="btn" onclick="switchTab('contact')" id="footerContactBtn"></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div>
+          <span class="badge" id="dBadge"></span>
+          <h2 id="dTitle" style="margin-top:6px; font-size:1.25rem;"></h2>
+        </div>
+        <button class="close-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="dPrice" class="price-tag" style="text-align:left; font-size:1.15rem; margin-bottom:8px;"></div>
+      <div id="dSchedule" class="schedule-line" style="display:none; margin-bottom:10px;"></div>
+      <p id="dIntro" style="color:var(--muted); font-size:0.94rem;"></p>
+      <ul class="detail-list" id="dBullets"></ul>
+      <div class="modal-actions" id="dActions"></div>
+    </div>
+  </div>
+
+  <!-- Display Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" onclick="backdropClose(event, 'settingsModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h2 id="sTitle"></h2>
+        <button class="close-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+
+      <div class="range-row">
+        <div class="range-top">
+          <span id="sThemeLabel"></span>
+          <button class="btn" onclick="toggleTheme()" id="sThemeToggle"></button>
+        </div>
+      </div>
+
+      <div class="range-row">
+        <div class="range-top">
+          <span id="sContrastLabel"></span>
+          <span id="contrastVal">100%</span>
+        </div>
+        <input type="range" min="80" max="140" value="100" id="contrastRange" oninput="applyDisplaySettings()" />
+      </div>
+
+      <div class="range-row">
+        <div class="range-top">
+          <span id="sBrightnessLabel"></span>
+          <span id="brightnessVal">100%</span>
+        </div>
+        <input type="range" min="70" max="130" value="100" id="brightnessRange" oninput="applyDisplaySettings()" />
+      </div>
+
+      <div class="range-row">
+        <div class="range-top">
+          <span id="sZoomLabel"></span>
+          <span id="zoomVal">100%</span>
+        </div>
+        <input type="range" min="85" max="125" step="5" value="100" id="zoomRange" oninput="applyDisplaySettings()" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" onclick="resetDisplaySettings()" id="sResetBtn"></button>
+        <button class="btn btn-primary" onclick="closeModal('settingsModal')" id="sDoneBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginModal" onclick="backdropClose(event, 'loginModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h2 id="lTitle"></h2>
+        <button class="close-btn" onclick="closeModal('loginModal')">✕</button>
+      </div>
+      <p id="lDesc" style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;"></p>
+      <div style="display:grid; gap:10px;">
+        <button class="btn btn-primary" onclick="loginWithProvider('Google')" id="loginGoogleBtn"></button>
+        <button class="btn" onclick="loginWithProvider('Facebook')" id="loginFbBtn"></button>
+        <button class="btn" onclick="loginWithProvider('Apple')" id="loginAppleBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" onclick="backdropClose(event, 'profileModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h2 id="pTitle"></h2>
+        <button class="close-btn" onclick="closeModal('profileModal')">✕</button>
+      </div>
+      <div class="field">
+        <label id="pNameLabel"></label>
+        <input type="text" id="profileNameInput" />
+      </div>
+      <div class="field">
+        <label id="pAvatarLabel"></label>
+        <div class="avatar-grid" id="avatarGrid"></div>
+      </div>
+      <div class="field">
+        <label id="pUploadLabel"></label>
+        <input type="file" accept="image/*" id="avatarFileInput" onchange="handleAvatarUpload(event)" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="saveProfile()" id="pSaveBtn"></button>
+        <button class="btn" onclick="logoutUser()" id="pLogoutBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function makeSkylandSvgDataUri(skyTop, skyBot, hillColor) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${skyTop}"/>
+            <stop offset="100%" stop-color="${skyBot}"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="24" fill="url(#g)"/>
+        <circle cx="88" cy="30" r="14" fill="#fde047" opacity="0.9"/>
+        <ellipse cx="38" cy="36" rx="18" ry="8" fill="#ffffff" opacity="0.85"/>
+        <path d="M22 68 L88 42 L94 48 L36 74 Z" fill="#ffffff"/>
+        <path d="M54 55 L44 38 L52 36 L66 51 Z" fill="#e0f2fe"/>
+        <path d="M0 86 Q32 72 64 86 T120 84 L120 120 L0 120 Z" fill="${hillColor}"/>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const SKYLAND_AVATARS = [
+      makeSkylandSvgDataUri("#0284c7", "#7dd3fc", "#0369a1"),
+      makeSkylandSvgDataUri("#1d4ed8", "#93c5fd", "#1e3a8a"),
+      makeSkylandSvgDataUri("#0f766e", "#5eead4", "#115e59"),
+      makeSkylandSvgDataUri("#312e81", "#818cf8", "#1e1b4b")
+    ];
+
+    document.getElementById("brandLogoContainer").innerHTML =
+      `<img src="${SKYLAND_AVATARS[0]}" alt="Tarifunkts Skyland Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+
+    const UI_TEXT = {
+      mn: {
+        brandSub: "Нислэг • Тээвэр • Кино • Үйлчилгээ",
+        heroBadge: "☁️ Skyland Нэгдсэн Лавлах",
+        heroTitle: "Нислэг, тээвэр, кино театр болон байгууллагын үнэ, цагийн хуваарь нэг дор",
+        heroDesc: "Карт эсвэл мөр дээр дарж үнийн дэлгэрэнгүй танилцуулга, цагийн хуваарь, албан ёсны холбоос болон Google Maps байршлыг хараарай.",
+        searchPlaceholder: "Хайх: Ховд, Өргөө, Галт тэрэг, E-Mongolia, Сөүл...",
+        searchBtn: "Хайх",
+        footerNote: "Мэдээллийн лавлах портал (Дэлгүүр биш)",
+        footerContact: "Холбоо барих",
+        moreLink: "Дэлгэрэнгүй & Линк →",
+        mapsBtn: "📍 Google Maps дээр нээх",
+        officialBtn: "🔗 Албан ёсны сайт нээх",
+        noResults: "Хайлтад тохирох мэдээлэл олдсонгүй.",
+        schedulePrefix: "🕒 Цагийн хуваарь: ",
+        tabs: [
+          { id: "all", label: "🌐 Бүгд" },
+          { id: "flights", label: "✈️ Нислэг" },
+          { id: "transport", label: "🚌 Тээвэр & Төмөр зам" },
+          { id: "cinema", label: "🎬 Кино театр" },
+          { id: "orgs", label: "🏢 Байгууллага & Үйлчилгээ" },
+          { id: "videos", label: "▶️ YouTube" },
+          { id: "contact", label: "📞 Холбоо барих" }
+        ],
+        flightFilters: [
+          { id: "all", label: "Бүгд" },
+          { id: "domestic", label: "Дотоод" },
+          { id: "international", label: "Олон улс" }
+        ],
+        secDomestic: "🛫 Дотоодын нислэг (Улаанбаатараас)",
+        secInternational: "🌍 Олон улсын нислэг",
+        secTransport: "🚆 Хот хоорондын нийтийн тээвэр & Төмөр зам",
+        secCinema: "🎟️ Кино театруудын үнэ тариф",
+        secOrgs: "🏛️ Байгууллага & Үйлчилгээ (Цагийн хуваарь & Байршил)",
+        secVideos: "📺 Холбоотой YouTube бичлэгүүд",
+        secContact: "📞 Холбоо барих хуудас",
+        loginBtn: "Нэвтрэх",
+        lTitle: "Платформд нэвтрэх",
+        lDesc: "Google, Facebook эсвэл Apple эрхээр нэвтэрч өөрийн нэр болон Skyland зургийг тохируулаарай.",
+        pTitle: "Профайл тохируулах",
+        pNameLabel: "Хэрэглэгчийн нэр",
+        pAvatarLabel: "Skyland бэлэн зургууд",
+        pUploadLabel: "Эсвэл өөрийн зураг оруулах",
+        pSaveBtn: "Хадгалах",
+        pLogoutBtn: "Гарах",
+        sTitle: "Дэлгэцийн тохиргоо",
+        sThemeLabel: "Өнгөний горим",
+        sContrastLabel: "Тодосгол (Contrast)",
+        sBrightnessLabel: "Гэрэлтүүлэг (Brightness)",
+        sZoomLabel: "Томруулалт (Zoom)",
+        sResetBtn: "Анхны байдалд оруулах",
+        sDoneBtn: "Хаах",
+        contactTitle: "Холбоо барих мэдээлэл",
+        contactNumberTitle: "Холбоо барих дугаар: 25656565",
+        contactAlert: "⚠️ Анхааруулга: Бид энэ дугаарт хариу өгөхгүй (we wont pickup) бөгөөд энэ нь жинхэнэ ажиллах утасны дугаар биш (not a real number) юм.",
+        contactFormTitle: "Санал хүсэлт илгээх",
+        cNameLbl: "Таны нэр",
+        cEmailLbl: "Имэйл хаяг",
+        cMsgLbl: "Зурвас",
+        cSendBtn: "Илгээх",
+        cSentMsg: "Таны зурвас түр бүртгэгдлээ. Сануулга: 25656565 дугаарт утсаар холбогдох боломжгүй бөгөөд жинхэнэ дугаар биш."
+      },
+      en: {
+        brandSub: "Flights • Transit • Cinema • Services",
+        heroBadge: "☁️ Skyland Unified Info Hub",
+        heroTitle: "Flights, transit, cinemas, and service tariffs & schedules in one place",
+        heroDesc: "Tap any card or row to view price introductions, schedules, official links, and exact Google Maps locations.",
+        searchPlaceholder: "Search: Khovd, Urgoo, Train, E-Mongolia, Seoul...",
+        searchBtn: "Search",
+        footerNote: "Information directory portal (Not a shop)",
+        footerContact: "Contact Us",
+        moreLink: "Details & Link →",
+        mapsBtn: "📍 Open in Google Maps",
+        officialBtn: "🔗 Open Official Website",
+        noResults: "No matching entries found.",
+        schedulePrefix: "🕒 Schedule: ",
+        tabs: [
+          { id: "all", label: "🌐 All" },
+          { id: "flights", label: "✈️ Flights" },
+          { id: "transport", label: "🚌 Bus & Rail" },
+          { id: "cinema", label: "🎬 Cinemas" },
+          { id: "orgs", label: "🏢 Organizations & Services" },
+          { id: "videos", label: "▶️ YouTube" },
+          { id: "contact", label: "📞 Contact Us" }
+        ],
+        flightFilters: [
+          { id: "all", label: "All" },
+          { id: "domestic", label: "Domestic" },
+          { id: "international", label: "International" }
+        ],
+        secDomestic: "🛫 Domestic Flights (From Ulaanbaatar)",
+        secInternational: "🌍 International Flights",
+        secTransport: "🚆 Intercity Bus & Railway Tariffs",
+        secCinema: "🎟️ Cinema Ticket Prices",
+        secOrgs: "🏛️ Organizations & Services (Schedules & Maps)",
+        secVideos: "📺 Related YouTube Videos",
+        secContact: "📞 Contact Us",
+        loginBtn: "Sign In",
+        lTitle: "Sign In to Tarifunkts",
+        lDesc: "Sign in with Google, Facebook, or Apple to customize your display name and Skyland avatar.",
+        pTitle: "Edit Profile",
+        pNameLabel: "Display Name",
+        pAvatarLabel: "Preset Skyland Avatars",
+        pUploadLabel: "Or upload your own image",
+        pSaveBtn: "Save",
+        pLogoutBtn: "Sign Out",
+        sTitle: "Display Settings",
+        sThemeLabel: "Theme Mode",
+        sContrastLabel: "Contrast",
+        sBrightnessLabel: "Brightness",
+        sZoomLabel: "Zoom",
+        sResetBtn: "Reset Defaults",
+        sDoneBtn: "Done",
+        contactTitle: "Contact Information",
+        contactNumberTitle: "Phone Number: 25656565",
+        contactAlert: "⚠️ Notice: We won't pick up calls to 25656565 (we wont pickup) and it is not a real number.",
+        contactFormTitle: "Send a Message",
+        cNameLbl: "Your Name",
+        cEmailLbl: "Email Address",
+        cMsgLbl: "Message",
+        cSendBtn: "Send Message",
+        cSentMsg: "Message noted locally. Reminder: 25656565 is not answered (we wont pickup) and is not a real number."
+      }
+    };
+
+    const DOMESTIC_FLIGHTS = [
+      {
+        id: "dom-khovd",
+        type: "domestic",
+        badge: { mn: "Дотоод • Ховд", en: "Domestic • Khovd" },
+        title: { mn: "Улаанбаатар ↔ Ховд (HVD)", en: "Ulaanbaatar ↔ Khovd (HVD)" },
+        sub: { mn: "Aero Mongolia / Hunnu Air • ~2ц 15мин", en: "Aero Mongolia / Hunnu Air • ~2h 15m" },
+        price: { mn: "~340,000₮ – 520,000₮", en: "~340,000₮ – 520,000₮" },
+        intro: {
+          mn: "Баруун бүсийн төв Ховд аймгийн чиглэлийн дотоодын нислэгийн нэг талын ойролцоо тариф.",
+          en: "Approximate one-way domestic fare to Khovd in western Mongolia."
+        },
+        bullets: {
+          mn: ["Улирал болон суудлын ангиллаас хамаарч өөрчлөгдөнө.", "Гар тээш болон бүртгэлтэй ачааны дүрэм тийзний ангиллаас хамаарна."],
+          en: ["Fares vary by season and booking class.", "Carry-on and checked baggage allowances depend on fare class."]
+        },
+        url: "https://aeromongolia.mn/"
+      },
+      {
+        id: "dom-ulgii",
+        type: "domestic",
+        badge: { mn: "Дотоод • Өлгий", en: "Domestic • Ulgii" },
+        title: { mn: "Улаанбаатар ↔ Өлгий (ULG)", en: "Ulaanbaatar ↔ Ulgii (ULG)" },
+        sub: { mn: "Баруун хязгаар • ~2ц 35мин", en: "Far West • ~2h 35m" },
+        price: { mn: "~380,000₮ – 560,000₮", en: "~380,000₮ – 560,000₮" },
+        intro: {
+          mn: "Баян-Өлгий аймгийн Өлгий хот руу чиглэсэн дотоодын нислэгийн жишиг тариф.",
+          en: "Reference one-way fare for flights to Ulgii, Bayan-Ulgii province."
+        },
+        bullets: {
+          mn: ["Салхи, цаг агаарын нөхцөлөөс шалтгаалан хуваарь өөрчлөгдөж болно.", "Эрт захиалахад хямд тарифийн суудал олдох боломжтой."],
+          en: ["Schedules may shift due to mountain wind or weather.", "Booking earlier increases availability of lower fare tiers."]
+        },
+        url: "https://www.hunnuair.com/"
+      },
+      {
+        id: "dom-murun",
+        type: "domestic",
+        badge: { mn: "Дотоод • Мөрөн", en: "Domestic • Murun" },
+        title: { mn: "Улаанбаатар ↔ Мөрөн (MXV)", en: "Ulaanbaatar ↔ Murun (MXV)" },
+        sub: { mn: "Хөвсгөл нуур • ~1ц 35мин", en: "Khuvsgul • ~1h 35m" },
+        price: { mn: "~290,000₮ – 460,000₮", en: "~290,000₮ – 460,000₮" },
+        intro: {
+          mn: "Хөвсгөл аймгийн төв Мөрөн хотын нислэгийн жишиг үнэ (Хөвсгөл нуурын аялалд түгээмэл).",
+          en: "Reference fare to Murun, gateway to Lake Khuvsgul."
+        },
+        bullets: {
+          mn: ["Зуны аялал жуулчлалын оргил үед нислэгийн давтамж нэмэгддэг.", "Онгоцны буудлаас Хөвсгөл нуур хүртэл авто замаар үргэлжилнэ."],
+          en: ["Frequencies often increase during summer travel peak.", "Travel to Lake Khuvsgul continues by road from Murun."]
+        },
+        url: "https://aeromongolia.mn/"
+      },
+      {
+        id: "dom-dalanzadgad",
+        type: "domestic",
+        badge: { mn: "Дотоод • Даланзадгад", en: "Domestic • Dalanzadgad" },
+        title: { mn: "Улаанбаатар ↔ Даланзадгад (DLZ)", en: "Ulaanbaatar ↔ Dalanzadgad (DLZ)" },
+        sub: { mn: "Өмнөговь / Говь • ~1ц 30мин", en: "Umnugovi / Gobi • ~1h 30m" },
+        price: { mn: "~280,000₮ – 450,000₮", en: "~280,000₮ – 450,000₮" },
+        intro: {
+          mn: "Говийн бүсийн Даланзадгад чиглэлийн нислэгийн нэг талын ойролцоо үнэ.",
+          en: "Approximate one-way fare to Dalanzadgad in the Gobi region."
+        },
+        bullets: {
+          mn: ["Говийн каньон, элсэн манхан руу хурдан хүрэх сонголт.", "Агаарын тээвэрлэгчийн хуваарийг тухайн өдрөөр шалгана уу."],
+          en: ["Fastest route toward Gobi canyons and dunes.", "Verify exact operating days directly with the airline."]
+        },
+        url: "https://www.hunnuair.com/"
+      },
+      {
+        id: "dom-ulaangom",
+        type: "domestic",
+        badge: { mn: "Дотоод • Улаангом", en: "Domestic • Ulaangom" },
+        title: { mn: "Улаанбаатар ↔ Улаангом (ULO)", en: "Ulaanbaatar ↔ Ulaangom (ULO)" },
+        sub: { mn: "Увс аймаг • ~2ц 25мин", en: "Uvs Province • ~2h 25m" },
+        price: { mn: "~360,000₮ – 540,000₮", en: "~360,000₮ – 540,000₮" },
+        intro: {
+          mn: "Увс аймгийн төв Улаангом чиглэлийн дотоодын нислэгийн жишиг тариф.",
+          en: "Reference domestic fare to Ulaangom, Uvs province."
+        },
+        bullets: {
+          mn: ["Увс нуурын бүс нутаг руу чиглэсэн шууд нислэгүүд.", "Тийзний буцаалт, өөрчлөлтийн нөхцөл ангиллаас хамаарна."],
+          en: ["Direct domestic service toward the Uvs Lake basin.", "Ticket change/refund rules depend on fare conditions."]
+        },
+        url: "https://aeromongolia.mn/"
+      },
+      {
+        id: "dom-choibalsan",
+        type: "domestic",
+        badge: { mn: "Дотоод • Чойбалсан", en: "Domestic • Choibalsan" },
+        title: { mn: "Улаанбаатар ↔ Чойбалсан (COQ)", en: "Ulaanbaatar ↔ Choibalsan (COQ)" },
+        sub: { mn: "Дорнод аймаг • ~1ц 40мин", en: "Dornod Province • ~1h 40m" },
+        price: { mn: "~295,000₮ – 465,000₮", en: "~295,000₮ – 465,000₮" },
+        intro: {
+          mn: "Зүүн бүсийн Чойбалсан хот руу чиглэсэн нислэгийн жишиг үнэ.",
+          en: "Reference fare for flights to Choibalsan in eastern Mongolia."
+        },
+        bullets: {
+          mn: ["Дорнод аймгийн төв рүү хурдан зорчих нислэг.", "Тогтмол бус эсвэл долоо хоногийн тодорхой өдрүүдэд нисэж болно."],
+          en: ["Fast connection to eastern Mongolia.", "May operate on specific weekdays or seasonal schedules."]
+        },
+        url: "https://www.hunnuair.com/"
+      },
+      {
+        id: "dom-altai",
+        type: "domestic",
+        badge: { mn: "Дотоод • Алтай", en: "Domestic • Altai" },
+        title: { mn: "Улаанбаатар ↔ Алтай (LTI)", en: "Ulaanbaatar ↔ Altai (LTI)" },
+        sub: { mn: "Говь-Алтай • ~2ц 10мин", en: "Govi-Altai • ~2h 10m" },
+        price: { mn: "~335,000₮ – 510,000₮", en: "~335,000₮ – 510,000₮" },
+        intro: {
+          mn: "Говь-Алтай аймгийн Алтай хот руу чиглэсэн дотоодын нислэгийн жишиг тариф.",
+          en: "Reference domestic fare to Altai in Govi-Altai province."
+        },
+        bullets: {
+          mn: ["Алсын зайн нислэгийн тийзийн үнэ улирлаар ялгаатай.", "Хүүхдийн хөнгөлөлтийн нөхцөлийг захиалгын үед шалгаарай."],
+          en: ["Long-haul domestic fares vary by season.", "Check child fare rules during booking."]
+        },
+        url: "https://aeromongolia.mn/"
+      },
+      {
+        id: "dom-uliastai",
+        type: "domestic",
+        badge: { mn: "Дотоод • Улиастай", en: "Domestic • Uliastai" },
+        title: { mn: "Улаанбаатар ↔ Улиастай (ULZ)", en: "Ulaanbaatar ↔ Uliastai (ULZ)" },
+        sub: { mn: "Завхан аймаг • ~1ц 55мин", en: "Zavkhan Province • ~1h 55m" },
+        price: { mn: "~325,000₮ – 495,000₮", en: "~325,000₮ – 495,000₮" },
+        intro: {
+          mn: "Завхан аймгийн Улиастай сум/хот чиглэлийн дотоодын нислэгийн жишиг үнэ.",
+          en: "Reference domestic fare to Uliastai in Zavkhan province."
+        },
+        bullets: {
+          mn: ["Хангайн нурууны баруун хэсэг рүү зорчих шууд чиглэл.", "Нислэгийн өдөр болон цагийг албан ёсны хуваариас харна уу."],
+          en: ["Direct domestic option toward western Khangai.", "Check official flight days and departure times before traveling."]
+        },
+        url: "https://www.hunnuair.com/"
+      }
+    ];
+
+    const INTERNATIONAL_FLIGHTS = [
+      {
+        id: "intl-seoul",
+        type: "international",
+        badge: { mn: "Олон улс • Өмнөд Солонгос", en: "International • South Korea" },
+        title: { mn: "Улаанбаатар ↔ Сөүл (ICN)", en: "Ulaanbaatar ↔ Seoul (ICN)" },
+        sub: { mn: "MIAT / Korean Air / Asiana • ~3ц 30мин", en: "MIAT / Korean Air / Asiana • ~3h 30m" },
+        price: { mn: "~750,000₮ – 1,450,000₮", en: "~750,000₮ – 1,450,000₮" },
+        intro: {
+          mn: "Сөүл Инчон чиглэлийн шууд нислэгийн жишиг үнэ (улирал болон татвараас хамаарна).",
+          en: "Reference fare for direct flights to Seoul Incheon (varies by season and taxes)."
+        },
+        bullets: {
+          mn: ["Өдөрт олон давтамжтай нислэг үйлдэгддэг.", "Нислэгийн компани бүрийн ачааны хязгаар өөр."],
+          en: ["Multiple daily flights operate on this corridor.", "Baggage allowances vary across carriers."]
+        },
+        url: "https://www.miat.com/en"
+      },
+      {
+        id: "intl-tokyo",
+        type: "international",
+        badge: { mn: "Олон улс • Япон", en: "International • Japan" },
+        title: { mn: "Улаанбаатар ↔ Токио (NRT)", en: "Ulaanbaatar ↔ Tokyo (NRT)" },
+        sub: { mn: "MIAT • ~4ц 40мин", en: "MIAT • ~4h 40m" },
+        price: { mn: "~950,000₮ – 1,750,000₮", en: "~950,000₮ – 1,750,000₮" },
+        intro: {
+          mn: "Токио Нарита олон улсын нисэх буудал руу чиглэсэн нислэгийн жишиг тариф.",
+          en: "Reference fare for flights to Tokyo Narita International Airport."
+        },
+        bullets: {
+          mn: ["Япон улс руу аялах, зорчих гол чиглэл.", "Улирлын ачааллаас хамаарч тийзний үнэ хэлбэлзэнэ."],
+          en: ["Primary air link to Tokyo.", "Prices fluctuate with seasonal demand."]
+        },
+        url: "https://www.miat.com/en"
+      },
+      {
+        id: "intl-beijing",
+        type: "international",
+        badge: { mn: "Олон улс • БНХАУ", en: "International • China" },
+        title: { mn: "Улаанбаатар ↔ Бээжин (PEK/PKX)", en: "Ulaanbaatar ↔ Beijing (PEK/PKX)" },
+        sub: { mn: "MIAT / Air China • ~2ц 15мин", en: "MIAT / Air China • ~2h 15m" },
+        price: { mn: "~620,000₮ – 1,150,000₮", en: "~620,000₮ – 1,150,000₮" },
+        intro: {
+          mn: "Бээжин чиглэлийн олон улсын нислэгийн жишиг тариф (дамжин өнгөрөх холболттой).",
+          en: "Reference international fare to Beijing (also useful for onward connections)."
+        },
+        bullets: {
+          mn: ["Богино хугацааны нислэг.", "Нисэх буудал болон терминалын мэдээллээ шалгаарай."],
+          en: ["Short international flight duration.", "Verify arrival airport and terminal details."]
+        },
+        url: "https://www.miat.com/en"
+      },
+      {
+        id: "intl-istanbul",
+        type: "international",
+        badge: { mn: "Олон улс • Турк", en: "International • Turkey" },
+        title: { mn: "Улаанбаатар ↔ Истанбул (IST)", en: "Ulaanbaatar ↔ Istanbul (IST)" },
+        sub: { mn: "MIAT / Turkish Airlines • ~8ц 30мин", en: "MIAT / Turkish Airlines • ~8h 30m" },
+        price: { mn: "~1,350,000₮ – 2,400,000₮", en: "~1,350,000₮ – 2,400,000₮" },
+        intro: {
+          mn: "Истанбул чиглэлийн олон улсын нислэгийн жишиг үнэ.",
+          en: "Reference international fare for flights to Istanbul."
+        },
+        bullets: {
+          mn: ["Европ болон Ойрхи Дорнод руу холбогдох чухал зангилаа.", "Хоол, зугаа цэнгэлийн үйлчилгээ багтана."],
+          en: ["Key transit gateway to Europe and the Middle East.", "Includes in-flight meal and entertainment service."]
+        },
+        url: "https://www.miat.com/en"
+      },
+      {
+        id: "intl-frankfurt",
+        type: "international",
+        badge: { mn: "Олон улс • Герман", en: "International • Germany" },
+        title: { mn: "Улаанбаатар ↔ Франкфурт (FRA)", en: "Ulaanbaatar ↔ Frankfurt (FRA)" },
+        sub: { mn: "MIAT • ~8ц 50мин", en: "MIAT • ~8h 50m" },
+        price: { mn: "~1,550,000₮ – 2,750,000₮", en: "~1,550,000₮ – 2,750,000₮" },
+        intro: {
+          mn: "Франкфурт чиглэлийн алсын зайн олон улсын нислэгийн жишиг тариф.",
+          en: "Reference long-haul international fare to Frankfurt."
+        },
+        bullets: {
+          mn: ["Европын төв рүү зорчих чиглэл.", "Ангилал болон тийзний нөхцөлийг урьдчилан нягтална уу."],
+          en: ["Direct air link to central Europe.", "Review fare rules and baggage limits before booking."]
+        },
+        url: "https://www.miat.com/en"
+      }
+    ];
+
+    const TRANSPORT_ITEMS = [
+      {
+        id: "bus-intercity",
+        badge: { mn: "Хот хоорондын автобус", en: "Intercity Bus" },
+        title: { mn: "Аймгуудын хот хоорондын зорчигч тээвэр", en: "Provincial Intercity Bus Transport" },
+        sub: { mn: "АТҮТ албан ёсны тариф • Суудлын зэрэглэлээр", en: "RTD official tariff • By seat class" },
+        price: { mn: "~35,000₮ – 145,000₮", en: "~35,000₮ – 145,000₮" },
+        intro: {
+          mn: "Улаанбаатар хотоос аймгуудын төв рүү явах хот хоорондын автобусны жишиг тариф.",
+          en: "Reference intercity bus fares from Ulaanbaatar to provincial centers."
+        },
+        bullets: {
+          mn: ["Зай (км) болон тээврийн хэрэгслийн зэрэглэлээс хамаарна.", "Хүүхэд болон бусад хөнгөлөлтийн журам үйлчилнэ."],
+          en: ["Depends on route distance (km) and vehicle comfort class.", "Standard child and statutory discount rules apply."]
+        },
+        url: "https://www.transdep.mn/tariff"
+      },
+      {
+        id: "rail-ubtz",
+        badge: { mn: "Төмөр зам", en: "Railway" },
+        title: { mn: "Улаанбаатар Төмөр Зам (УБТЗ) — Суудлын галт тэрэг", en: "Ulaanbaatar Railway (UBTZ) — Passenger Trains" },
+        sub: { mn: "Купе, Плацкарт, Энгийн • Чиглэлээс хамаарна", en: "Coupe, Platzkart, Standard • By route" },
+        price: { mn: "~18,000₮ – 95,000₮+", en: "~18,000₮ – 95,000₮+" },
+        intro: {
+          mn: "Дархан, Эрдэнэт, Сүхбаатар, Замын-Үүд зэрэг чиглэлийн галт тэрэгний жишиг үнэ.",
+          en: "Reference train fares for routes such as Darkhan, Erdenet, Sukhbaatar, and Zamiin-Uud."
+        },
+        bullets: {
+          mn: ["Вагоны ангилал (плацкарт, купе) болон зайнаас үнэ хамаарна.", "Цахим тийзний апп болон кассаар захиална."],
+          en: ["Fares depend on car class (platzkart, coupe) and distance.", "Available via mobile ticketing apps and station counters."]
+        },
+        url: "https://www.ubtz.mn/"
+      }
+    ];
+
+    const CINEMA_ITEMS = [
+      {
+        id: "cinema-tengis",
+        badge: { mn: "Кино театр • Тэнгис", en: "Cinema • Tengis" },
+        title: { mn: "Тэнгис Кино Театр (Tengis Cinema)", en: "Tengis Cinema" },
+        sub: { mn: "2D / 3D / Deluxe / VIP • Том хүн & Хүүхэд", en: "2D / 3D / Deluxe / VIP • Adult & Child" },
+        price: { mn: "13,000₮ – 25,000₮", en: "13,000₮ – 25,000₮" },
+        intro: {
+          mn: "Тэнгис кино театрын үзвэрийн форматууд болон насны ангиллын үнийн мэдээлэл.",
+          en: "Viewing formats and age-tier ticket pricing at Tengis Cinema."
+        },
+        bullets: {
+          mn: ["2D: Том хүн 15,000₮ / Хүүхэд 13,000₮", "3D: Том хүн 17,000₮ / Хүүхэд 15,000₮", "2D Deluxe: 19,000₮ • 3D Deluxe: 20,000₮ • VIP: 25,000₮"],
+          en: ["2D: Adult 15,000₮ / Child 13,000₮", "3D: Adult 17,000₮ / Child 15,000₮", "2D Deluxe: 19,000₮ • 3D Deluxe: 20,000₮ • VIP: 25,000₮"]
+        },
+        url: "https://www.tengis.mn/"
+      },
+      {
+        id: "cinema-urgoo",
+        badge: { mn: "Кино театр • Өргөө", en: "Cinema • Urgoo" },
+        title: { mn: "Өргөө Кино Театр (Urgoo Cinema)", en: "Urgoo Cinema" },
+        sub: { mn: "Салбарууд • Формат ба цагийн хуваарь", en: "Branches • Formats & showtimes" },
+        price: { mn: "~14,000₮ – 26,000₮", en: "~14,000₮ – 26,000₮" },
+        intro: {
+          mn: "Өргөө кино театрын салбаруудын үзвэрийн жишиг тариф ба хуваарь.",
+          en: "Reference ticket pricing and showtimes across Urgoo Cinema locations."
+        },
+        bullets: {
+          mn: ["Өдрийн болон оройн сеанс, танхимын зэрэглэлээс үнэ хамаарна.", "Онлайн хуваарийг албан ёсны сайтаас харна уу."],
+          en: ["Prices depend on session time and hall tier.", "Check exact daily showtimes on the official website."]
+        },
+        url: "https://new.urgoo.mn/"
+      }
+    ];
+
+    const ORG_ITEMS = [
+      {
+        id: "org-emongolia",
+        badge: { mn: "Төрийн цахим үйлчилгээ", en: "E-Government" },
+        title: { mn: "E-Mongolia Төрийн Үйлчилгээний Нэгдсэн Систем", en: "E-Mongolia Unified Public Services" },
+        sub: { mn: "Лавлагаа, тодорхойлолт, төрийн үйлчилгээ", en: "Certificates, records & public services" },
+        price: { mn: "0₮ – Төрийн тэмдэгтийн хураамж", en: "0₮ – Statutory state fees" },
+        schedule: {
+          mn: "Онлайн систем 24/7 • Хэрэглэгчийн төв: Да–Ба 08:30–17:30",
+          en: "Online portal 24/7 • Support center: Mon–Fri 08:30–17:30"
+        },
+        intro: {
+          mn: "Төрийн үйлчилгээний лавлагаа, тодорхойлолтыг цахимаар болон төвөөр авах боломж.",
+          en: "Access official certificates, government services, and support in Ulaanbaatar."
+        },
+        bullets: {
+          mn: ["Ихэнх цахим лавлагаа үнэ төлбөргүй эсвэл хуульд заасан хураамжтай.", "Байршил: Сүхбаатар дүүрэг, Улаанбаатар."],
+          en: ["Many digital records are free or carry standard statutory fees.", "Location: Sukhbaatar District, Ulaanbaatar."]
+        },
+        url: "https://e-mongolia.mn/",
+        mapsQuery: "47.9188,106.9176"
+      },
+      {
+        id: "org-dragon",
+        badge: { mn: "Тээврийн терминал", en: "Transport Hub" },
+        title: { mn: "Драгон Төв (Хот хоорондын зорчигч тээврийн терминал)", en: "Dragon Terminal (Intercity Bus Hub)" },
+        sub: { mn: "Сонгинохайрхан дүүрэг • Хот хоорондын чиглэлүүд", en: "Songinokhairkhan District • Intercity departures" },
+        price: { mn: "Чиглэлээс хамаарна", en: "Varies by route" },
+        schedule: {
+          mn: "Өдөр бүр 06:00 – 22:00 (Хөдлөх цаг чиглэл бүрээр өөр)",
+          en: "Daily 06:00 – 22:00 (Departure times vary by route)"
+        },
+        intro: {
+          mn: "Баруун болон зарим төвийн чиглэлийн хот хоорондын автобусны төв цэг.",
+          en: "Major intercity bus hub for western and regional routes in Ulaanbaatar."
+        },
+        bullets: {
+          mn: ["Унааны цаг, тасалбарын мэдээллийг урьдчилан шалгаарай.", "Google Maps дээр яг байршлыг нь заана."],
+          en: ["Confirm departure times and ticket availability in advance.", "Opens exact pinpointed location in Google Maps."]
+        },
+        url: "https://www.transdep.mn/",
+        mapsQuery: "47.9064,106.8225"
+      },
+      {
+        id: "org-ub-station",
+        badge: { mn: "Галт тэрэгний буудал", en: "Railway Station" },
+        title: { mn: "Улаанбаатар Төмөр Замын Вокзал", en: "Ulaanbaatar Central Railway Station" },
+        sub: { mn: "Баянгол дүүрэг • Галт тэрэгний хөдөлгөөн & касс", en: "Bayangol District • Train departures & ticketing" },
+        price: { mn: "Чиглэл / Вагоноос хамаарна", en: "Varies by route / class" },
+        schedule: {
+          mn: "Вокзал & Касс: 24 цаг (Галт тэрэгний хуваарь чиглэлээр)",
+          en: "Station & Ticket Counters: 24 Hours (Train times by route)"
+        },
+        intro: {
+          mn: "Улаанбаатар хотын төв галт тэрэгний буудал болон зорчигч үйлчилгээний цэг.",
+          en: "Central railway station and passenger service point in Ulaanbaatar."
+        },
+        bullets: {
+          mn: ["Орон нутгийн болон олон улсын галт тэрэгний зорчигч үйлчилгээ.", "Google Maps дээр яг цэгт зааж нээнэ."],
+          en: ["Serves domestic and international rail passengers.", "Pinpoints exact station location on Google Maps."]
+        },
+        url: "https://www.ubtz.mn/",
+        mapsQuery: "47.9125,106.8832"
+      },
+      {
+        id: "org-chinggis-airport",
+        badge: { mn: "Нисэх буудал", en: "Airport" },
+        title: { mn: "Чингис Хаан Олон Улсын Нисэх Буудал (UBN)", en: "Chinggis Khaan International Airport (UBN)" },
+        sub: { mn: "Төв аймаг, Сэргэлэн сум • Дотоод & Олон улс", en: "Tuv Province • Domestic & International" },
+        price: { mn: "Нислэг / Зогсоолоос хамаарна", en: "Varies by flight / parking" },
+        schedule: {
+          mn: "Нислэгийн хуваарийн дагуу 24 цаг ажиллана",
+          en: "Operates 24/7 according to flight schedule"
+        },
+        intro: {
+          mn: "Улаанбаатар хотын олон улсын болон дотоодын гол нисэх буудал.",
+          en: "Main international and domestic airport serving Ulaanbaatar."
+        },
+        bullets: {
+          mn: ["Бүртгэл эхлэх болон дуусах цагийг нислэгийн тийзнээс харна уу.", "Google Maps дээр шууд байршил заана."],
+          en: ["Check check-in opening/closing times on your flight ticket.", "Opens exact airport location on Google Maps."]
+        },
+        url: "https://www.ulaanbaatar-airport.mn/",
+        mapsQuery: "47.6531,106.7667"
+      }
+    ];
+
+    const VIDEO_ITEMS = [
+      {
+        id: "vid-flights",
+        badge: { mn: "Нислэгийн гарын авлага", en: "Flight Guide" },
+        title: { mn: "Нислэгийн тийз хайх ба харьцуулах зөвлөмж", en: "How to Search & Compare Flight Fares" },
+        sub: { mn: "YouTube • Аяллын зөвлөгөө", en: "YouTube • Travel Tips" },
+        price: { mn: "YouTube", en: "YouTube" },
+        intro: {
+          mn: "Дотоод болон олон улсын нислэгийн үнийг харьцуулах, тийз захиалахад анхаарах зүйлс.",
+          en: "Tips on comparing domestic and international airfares and checking fare rules."
+        },
+        bullets: {
+          mn: ["YouTube дээр шууд нээж үзнэ.", "Тариф болон ачааны нөхцөлийг давхар шалгаарай."],
+          en: ["Opens directly on YouTube.", "Always double-check fare rules and baggage limits."]
+        },
+        url: "https://www.youtube.com/results?search_query=flight+ticket+price+comparison+guide"
+      },
+      {
+        id: "vid-mongolia-travel",
+        badge: { mn: "Аялал & Тээвэр", en: "Travel & Transit" },
+        title: { mn: "Монгол орноор аялах: Унаа, галт тэрэг, нислэг", en: "Traveling Around Mongolia: Bus, Train & Flights" },
+        sub: { mn: "YouTube • Тээврийн тойм", en: "YouTube • Transit Overview" },
+        price: { mn: "YouTube", en: "YouTube" },
+        intro: {
+          mn: "Хот хоорондын зорчилт, төмөр зам болон нислэгийн сонголтуудын ерөнхий танилцуулга.",
+          en: "General overview of intercity travel options including trains, buses, and flights."
+        },
+        bullets: {
+          mn: ["YouTube хайлтаар холбогдох бичлэгүүдийг нээнэ.", "Аяллын төлөвлөлтөд ашиглаарай."],
+          en: ["Opens related videos on YouTube.", "Helpful for trip planning."]
+        },
+        url: "https://www.youtube.com/results?search_query=traveling+in+mongolia+train+flight+bus"
+      }
+    ];
+
+    const state = {
+      lang: "mn",
+      theme: "light",
+      tab: "all",
+      flightFilter: "all",
+      user: null,
+      selectedAvatar: SKYLAND_AVATARS[0],
+      contrast: 100,
+      brightness: 100,
+      zoom: 100
+    };
+
+    function t() {
+      return UI_TEXT[state.lang];
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "mn" ? "en" : "mn";
+      document.documentElement.lang = state.lang;
+      applyStaticTranslations();
+      renderTabs();
+      renderContent();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      applyStaticTranslations();
+    }
+
+    function applyDisplaySettings() {
+      state.contrast = Number(document.getElementById("contrastRange").value);
+      state.brightness = Number(document.getElementById("brightnessRange").value);
+      state.zoom = Number(document.getElementById("zoomRange").value);
+
+      const vp = document.getElementById("app-viewport");
+      vp.style.setProperty("--contrast", state.contrast / 100);
+      vp.style.setProperty("--brightness", state.brightness / 100);
+      vp.style.setProperty("--zoom", state.zoom / 100);
+
+      document.getElementById("contrastVal").textContent = state.contrast + "%";
+      document.getElementById("brightnessVal").textContent = state.brightness + "%";
+      document.getElementById("zoomVal").textContent = state.zoom + "%";
+    }
+
+    function resetDisplaySettings() {
+      document.getElementById("contrastRange").value = 100;
+      document.getElementById("brightnessRange").value = 100;
+      document.getElementById("zoomRange").value = 100;
+      applyDisplaySettings();
+    }
+
+    function applyStaticTranslations() {
+      const u = t();
+      document.getElementById("brandSubText").textContent = u.brandSub;
+      document.getElementById("heroBadge").textContent = u.heroBadge;
+      document.getElementById("heroTitle").textContent = u.heroTitle;
+      document.getElementById("heroDesc").textContent = u.heroDesc;
+      document.getElementById("globalSearch").placeholder = u.searchPlaceholder;
+      document.getElementById("searchBtnText").textContent = u.searchBtn;
+      document.getElementById("footerNote").textContent = u.footerNote;
+      document.getElementById("footerContact").textContent = u.footerContact;
+
+      document.getElementById("langBtn").textContent = state.lang === "mn" ? "🌐 EN" : "🌐 MN";
+      const themeLabel = state.theme === "light" ? "🌙 Dark" : "☀️ Light";
+      document.getElementById("themeBtn").textContent = themeLabel;
+      document.getElementById("sThemeToggle").textContent = themeLabel;
+
+      document.getElementById("sTitle").textContent = u.sTitle;
+      document.getElementById("sThemeLabel").textContent = u.sThemeLabel;
+      document.getElementById("sContrastLabel").textContent = u.sContrastLabel;
+      document.getElementById("sBrightnessLabel").textContent = u.sBrightnessLabel;
+      document.getElementById("sZoomLabel").textContent = u.sZoomLabel;
+      document.getElementById("sResetBtn").textContent = u.sResetBtn;
+      document.getElementById("sDoneBtn").textContent = u.sDoneBtn;
+
+      document.getElementById("lTitle").textContent = u.lTitle;
+      document.getElementById("lDesc").textContent = u.lDesc;
+      document.getElementById("loginGoogleBtn").textContent = "Google";
+      document.getElementById("loginFbBtn").textContent = "Facebook";
+      document.getElementById("loginAppleBtn").textContent = "Apple";
+
+      document.getElementById("pTitle").textContent = u.pTitle;
+      document.getElementById("pNameLabel").textContent = u.pNameLabel;
+      document.getElementById("pAvatarLabel").textContent = u.pAvatarLabel;
+      document.getElementById("pUploadLabel").textContent = u.pUploadLabel;
+      document.getElementById("pSaveBtn").textContent = u.pSaveBtn;
+      document.getElementById("pLogoutBtn").textContent = u.pLogoutBtn;
+
+      renderAuthArea();
+    }
+
+    function renderAuthArea() {
+      const u = t();
+      const area = document.getElementById("authArea");
+      if (!state.user) {
+        area.innerHTML = `<button class="btn btn-primary" onclick="openModal('loginModal')">${u.loginBtn}</button>`;
+      } else {
+        area.innerHTML = `
+          <div class="user-chip" onclick="openProfileModal()">
+            <img src="${state.user.avatar}" alt="Avatar" />
+            <span>${escapeHtml(state.user.name)}</span>
+          </div>
+        `;
+      }
+    }
+
+    function loginWithProvider(provider) {
+      state.user = {
+        name: provider + " User",
+        avatar: state.selectedAvatar
+      };
+      closeModal("loginModal");
+      renderAuthArea();
+    }
+
+    function logoutUser() {
+      state.user = null;
+      closeModal("profileModal");
+      renderAuthArea();
+    }
+
+    function openProfileModal() {
+      if (!state.user) return;
+      document.getElementById("profileNameInput").value = state.user.name;
+      state.selectedAvatar = state.user.avatar || SKYLAND_AVATARS[0];
+      renderAvatarGrid();
+      openModal("profileModal");
+    }
+
+    function renderAvatarGrid() {
+      const grid = document.getElementById("avatarGrid");
+      grid.innerHTML = SKYLAND_AVATARS.map((src, idx) => `
+        <div class="avatar-opt ${state.selectedAvatar === src ? "selected" : ""}" onclick="pickPresetAvatar(${idx})">
+          <img src="${src}" alt="Skyland ${idx + 1}" />
+        </div>
+      `).join("");
+    }
+
+    function pickPresetAvatar(idx) {
+      state.selectedAvatar = SKYLAND_AVATARS[idx];
+      renderAvatarGrid();
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.selectedAvatar = e.target.result;
+        renderAvatarGrid();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfile() {
+      if (!state.user) return;
+      const newName = document.getElementById("profileNameInput").value.trim();
+      if (newName) state.user.name = newName;
+      state.user.avatar = state.selectedAvatar;
+      closeModal("profileModal");
+      renderAuthArea();
+    }
+
+    function switchTab(tabId) {
+      state.tab = tabId;
+      renderTabs();
+      renderContent();
+    }
+
+    function setFlightFilter(filterId) {
+      state.flightFilter = filterId;
+      renderContent();
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById("tabsBar");
+      bar.innerHTML = t().tabs.map(tab => `
+        <button class="tab-btn ${state.tab === tab.id ? "active" : ""}" onclick="switchTab('${tab.id}')">
+          ${tab.label}
+        </button>
+      `).join("");
+    }
+
+    function matchesQuery(item, q) {
+      if (!q) return true;
+      const hay = [
+        item.badge?.mn, item.badge?.en,
+        item.title?.mn, item.title?.en,
+        item.sub?.mn, item.sub?.en,
+        item.price?.mn, item.price?.en,
+        item.schedule?.mn, item.schedule?.en,
+        item.intro?.mn, item.intro?.en
+      ].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+
+    function renderCard(item, datasetName) {
+      const lang = state.lang;
+      const u = t();
+      const schedHtml = item.schedule
+        ? `<div class="schedule-line">${escapeHtml(u.schedulePrefix + item.schedule[lang])}</div>`
+        : "";
+      return `
+        <article class="card" onclick="openItemDetail('${datasetName}', '${item.id}')">
+          <div>
+            <div class="card-top">
+              <span class="badge">${escapeHtml(item.badge[lang])}</span>
+              <span class="price-tag">${escapeHtml(item.price[lang])}</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.title[lang])}</h3>
+            <p class="card-sub">${escapeHtml(item.sub[lang])}</p>
+          </div>
+          ${schedHtml}
+          <div class="card-foot">
+            <span>${item.mapsQuery ? "📍 Maps" : "🔗 Link"}</span>
+            <span>${escapeHtml(u.moreLink)}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderVideoCard(item) {
+      const lang = state.lang;
+      const u = t();
+      return `
+        <article class="card" onclick="openItemDetail('videos', '${item.id}')">
+          <div>
+            <div class="yt-thumb" style="margin-bottom:10px;">
+              <div class="yt-play">▶</div>
+            </div>
+            <div class="card-top">
+              <span class="badge">${escapeHtml(item.badge[lang])}</span>
+              <span class="price-tag">${escapeHtml(item.price[lang])}</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.title[lang])}</h3>
+            <p class="card-sub">${escapeHtml(item.sub[lang])}</p>
+          </div>
+          <div class="card-foot">
+            <span>YouTube</span>
+            <span>${escapeHtml(u.moreLink)}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderContent() {
+      const lang = state.lang;
+      const u = t();
+      const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+      const container = document.getElementById("mainContent");
+
+      if (state.tab === "contact") {
+        container.innerHTML = renderContactSection(u);
+        return;
+      }
+
+      const showFlights = state.tab === "all" || state.tab === "flights";
+      const showTransport = state.tab === "all" || state.tab === "transport";
+      const showCinema = state.tab === "all" || state.tab === "cinema";
+      const showOrgs = state.tab === "all" || state.tab === "orgs";
+      const showVideos = state.tab === "all" || state.tab === "videos";
+
+      let html = "";
+
+      if (showFlights) {
+        const domList = (state.flightFilter === "international" ? [] : DOMESTIC_FLIGHTS)
+          .filter(i => matchesQuery(i, q));
+        const intlList = (state.flightFilter === "domestic" ? [] : INTERNATIONAL_FLIGHTS)
+          .filter(i => matchesQuery(i, q));
+
+        if (domList.length > 0) {
+          html += `
+            <div class="section-head">
+              <h2 class="section-title">${escapeHtml(u.secDomestic)}</h2>
+              <div class="filter-pills">
+                ${u.flightFilters.map(f => `
+                  <button class="pill ${state.flightFilter === f.id ? "active" : ""}" onclick="setFlightFilter('${f.id}')">
+                    ${escapeHtml(f.label)}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+            <div class="grid">${domList.map(i => renderCard(i, "domestic")).join("")}</div>
+          `;
+        }
+
+        if (intlList.length > 0) {
+          html += `
+            <div class="section-head">
+              <h2 class="section-title">${escapeHtml(u.secInternational)}</h2>
+              ${domList.length === 0 ? `
+                <div class="filter-pills">
+                  ${u.flightFilters.map(f => `
+                    <button class="pill ${state.flightFilter === f.id ? "active" : ""}" onclick="setFlightFilter('${f.id}')">
+                      ${escapeHtml(f.label)}
+                    </button>
+                  `).join("")}
+                </div>` : ""}
+            </div>
+            <div class="grid">${intlList.map(i => renderCard(i, "international")).join("")}</div>
+          `;
+        }
+      }
+
+      if (showTransport) {
+        const list = TRANSPORT_ITEMS.filter(i => matchesQuery(i, q));
+        if (list.length > 0) {
+          html += `
+            <div class="section-head"><h2 class="section-title">${escapeHtml(u.secTransport)}</h2></div>
+            <div class="grid">${list.map(i => renderCard(i, "transport")).join("")}</div>
+          `;
+        }
+      }
+
+      if (showCinema) {
+        const list = CINEMA_ITEMS.filter(i => matchesQuery(i, q));
+        if (list.length > 0) {
+          html += `
+            <div class="section-head"><h2 class="section-title">${escapeHtml(u.secCinema)}</h2></div>
+            <div class="grid">${list.map(i => renderCard(i, "cinema")).join("")}</div>
+          `;
+        }
+      }
+
+      if (showOrgs) {
+        const list = ORG_ITEMS.filter(i => matchesQuery(i, q));
+        if (list.length > 0) {
+          html += `
+            <div class="section-head"><h2 class="section-title">${escapeHtml(u.secOrgs)}</h2></div>
+            <div class="grid">${list.map(i => renderCard(i, "orgs")).join("")}</div>
+          `;
+        }
+      }
+
+      if (showVideos) {
+        const list = VIDEO_ITEMS.filter(i => matchesQuery(i, q));
+        if (list.length > 0) {
+          html += `
+            <div class="section-head"><h2 class="section-title">${escapeHtml(u.secVideos)}</h2></div>
+            <div class="grid">${list.map(i => renderVideoCard(i)).join("")}</div>
+          `;
+        }
+      }
+
+      if (state.tab === "all" && !q) {
+        html += renderContactSection(u);
+      }
+
+      if (!html) {
+        html = `<div class="empty-state">${escapeHtml(u.noResults)}</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderContactSection(u) {
+      return `
+        <div class="section-head"><h2 class="section-title">${escapeHtml(u.secContact)}</h2></div>
+        <div class="contact-grid">
+          <div class="panel">
+            <h3 style="margin-bottom:8px;">${escapeHtml(u.contactTitle)}</h3>
+            <p style="font-size:1.1rem; font-weight:800; color:var(--accent-2);">${escapeHtml(u.contactNumberTitle)}</p>
+            <div class="alert-box">${escapeHtml(u.contactAlert)}</div>
+          </div>
+          <div class="panel">
+            <h3 style="margin-bottom:10px;">${escapeHtml(u.contactFormTitle)}</h3>
+            <form onsubmit="submitContactForm(event)">
+              <div class="field">
+                <label>${escapeHtml(u.cNameLbl)}</label>
+                <input type="text" id="cName" required />
+              </div>
+              <div class="field">
+                <label>${escapeHtml(u.cEmailLbl)}</label>
+                <input type="email" id="cEmail" required />
+              </div>
+              <div class="field">
+                <label>${escapeHtml(u.cMsgLbl)}</label>
+                <textarea rows="3" id="cMsg" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">${escapeHtml(u.cSendBtn)}</button>
+              <p id="cStatus" style="margin-top:10px; font-size:0.86rem; color:var(--success); font-weight:600;"></p>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      document.getElementById("cStatus").textContent = t().cSentMsg;
+      e.target.reset();
+    }
+
+    function findItem(datasetName, id) {
+      const maps = {
+        domestic: DOMESTIC_FLIGHTS,
+        international: INTERNATIONAL_FLIGHTS,
+        transport: TRANSPORT_ITEMS,
+        cinema: CINEMA_ITEMS,
+        orgs: ORG_ITEMS,
+        videos: VIDEO_ITEMS
+      };
+      return (maps[datasetName] || []).find(item => item.id === id);
+    }
+
+    function openItemDetail(datasetName, id) {
+      const item = findItem(datasetName, id);
+      if (!item) return;
+      const lang = state.lang;
+      const u = t();
+
+      document.getElementById("dBadge").textContent = item.badge[lang];
+      document.getElementById("dTitle").textContent = item.title[lang];
+      document.getElementById("dPrice").textContent = item.price[lang];
+      document.getElementById("dIntro").textContent = item.intro[lang];
+
+      const schedEl = document.getElementById("dSchedule");
+      if (item.schedule) {
+        schedEl.style.display = "block";
+        schedEl.textContent = u.schedulePrefix + item.schedule[lang];
+      } else {
+        schedEl.style.display = "none";
+      }
+
+      document.getElementById("dBullets").innerHTML = (item.bullets[lang] || [])
+        .map(b => `<li>${escapeHtml(b)}</li>`)
+        .join("");
+
+      let actionsHtml = "";
+      if (item.mapsQuery) {
+        const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(item.mapsQuery);
+        actionsHtml += `<a class="btn btn-primary" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.mapsBtn)}</a>`;
+      }
+      if (item.url) {
+        const cls = item.mapsQuery ? "btn" : "btn btn-primary";
+        actionsHtml += `<a class="${cls}" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.officialBtn)}</a>`;
+      }
+      document.getElementById("dActions").innerHTML = actionsHtml;
+
+      openModal("detailModal");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "").replace(/"/g, "&quot;");
+    }
+
+    applyStaticTranslations();
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
